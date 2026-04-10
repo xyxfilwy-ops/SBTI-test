@@ -1,0 +1,163 @@
+{
+  "version": "1.0",
+  "description": "SBTI 12种人格配色方案 - 基于 UI/UX 设计最佳实践",
+  "design_principles": {
+    "color_psychology": "颜色心理学 - 蓝色代表平静、黄色代表乐观、避免过度刺激",
+    "accessibility": "WCAG 2.1 对比度标准 - 确保文字可读性",
+    "emotional_resonance": "情绪共鸣 - 配色与人格情绪状态匹配"
+  },
+  "personalities": {
+    "DEAD": {
+      "name_zh": "死者",
+      "name_en": "DEAD",
+      "color": "#6B7280",
+      "color_light": "#9CA3AF",
+      "color_bg": "#F3F4F6",
+      "icon": "😴",
+      "doggie_emoji": "🌑",
+      "mood": "耗竭、麻木",
+      "color_meaning": "灰色 - 平淡、疲惫、缺乏活力"
+    },
+    "MALO": {
+      "name_zh": "吗喽",
+      "name_en": "MALO",
+      "color": "#9CA3AF",
+      "color_light": "#D1D5DB",
+      "color_bg": "#F9FAFB",
+      "icon": "🦥",
+      "doggie_emoji": "☁️",
+      "mood": "无力、躺平",
+      "color_meaning": "浅灰 - 淡定、无所谓、佛系"
+    },
+    "ATM_ER": {
+      "name_zh": "送钱者",
+      "name_en": "ATM-er",
+      "color": "#F59E0B",
+      "color_light": "#FCD34D",
+      "color_bg": "#FFFBEB",
+      "icon": "💸",
+      "doggie_emoji": "🤝",
+      "mood": "委屈、付出",
+      "color_meaning": "琥珀色 - 温暖、付出、需要关怀"
+    },
+    "SHIT": {
+      "name_zh": "狗屎人",
+      "name_en": "SHIT",
+      "color": "#EF4444",
+      "color_light": "#FCA5A5",
+      "color_bg": "#FEF2F2",
+      "icon": "😤",
+      "doggie_emoji": "💥",
+      "mood": "愤世、无奈",
+      "color_meaning": "红色 - 愤怒、不满、但有能量"
+    },
+    "IMSB": {
+      "name_zh": "自我攻击者",
+      "name_en": "IMSB",
+      "color": "#8B5CF6",
+      "color_light": "#C4B5FD",
+      "color_bg": "#F5F3FF",
+      "icon": "💔",
+      "doggie_emoji": "💜",
+      "mood": "内耗、自责",
+      "color_meaning": "紫色 - 内省、敏感、需要疗愈"
+    },
+    "ZZZZ": {
+      "name_zh": "装死者",
+      "name_en": "ZZZZ",
+      "color": "#6366F1",
+      "color_light": "#A5B4FC",
+      "color_bg": "#EEF2FF",
+      "icon": "😴",
+      "doggie_emoji": "💤",
+      "mood": "回避、拖延",
+      "color_meaning": "靛蓝 - 躲避、退缩、需要勇气"
+    },
+    "SOLO": {
+      "name_zh": "孤儿",
+      "name_en": "SOLO",
+      "color": "#3B82F6",
+      "color_light": "#93C5FD",
+      "color_bg": "#EFF6FF",
+      "icon": "🌙",
+      "doggie_emoji": "💙",
+      "mood": "孤独、疏离",
+      "color_meaning": "蓝色 - 孤独、平静、需要连接"
+    },
+    "MONK": {
+      "name_zh": "僧人",
+      "name_en": "MONK",
+      "color": "#10B981",
+      "color_light": "#6EE7B7",
+      "color_bg": "#ECFDF5",
+      "icon": "🧘",
+      "doggie_emoji": "🍀",
+      "mood": "佛系、无欲",
+      "color_meaning": "绿色 - 平和、自然、需要火花"
+    },
+    "CTRL": {
+      "name_zh": "拿捏者",
+      "name_en": "CTRL",
+      "color": "#F97316",
+      "color_light": "#FDBA74",
+      "color_bg": "#FFF7ED",
+      "icon": "🎯",
+      "doggie_emoji": "⚡",
+      "mood": "焦虑、掌控",
+      "color_meaning": "橙色 - 活力、控制、需要放手"
+    },
+    "OH_NO": {
+      "name_zh": "哦不人",
+      "name_en": "OH-NO",
+      "color": "#EC4899",
+      "color_light": "#F9A8D4",
+      "color_bg": "#FDF2F8",
+      "icon": "😱",
+      "doggie_emoji": "🌸",
+      "mood": "灾难化、担忧",
+      "color_meaning": "粉色 - 敏感、担忧、需要安慰"
+    },
+    "JOKER": {
+      "name_zh": "小丑",
+      "name_en": "JOKE-R",
+      "color": "#8B5CF6",
+      "color_light": "#C4B5FD",
+      "color_bg": "#F5F3FF",
+      "icon": "🎭",
+      "doggie_emoji": "🎪",
+      "mood": "自嘲、破防",
+      "color_meaning": "紫色 - 神秘、多面、需要真实"
+    },
+    "SEXY": {
+      "name_zh": "尤物",
+      "name_en": "SEXY",
+      "color": "#F59E0B",
+      "color_light": "#FCD34D",
+      "color_bg": "#FFFBEB",
+      "icon": "✨",
+      "doggie_emoji": "🌟",
+      "mood": "自信、闪耀",
+      "color_meaning": "金色 - 闪耀、自信、高能量"
+    }
+  },
+  "color_system": {
+    "primary_palette": {
+      "warm": ["#F59E0B", "#F97316", "#EF4444"],
+      "cool": ["#3B82F6", "#6366F1", "#8B5CF6"],
+      "neutral": ["#6B7280", "#9CA3AF", "#D1D5DB"],
+      "nature": ["#10B981", "#059669"]
+    },
+    "semantic_colors": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "danger": "#EF4444",
+      "neutral": "#6B7280"
+    },
+    "gradient_presets": {
+      "warm": "linear-gradient(135deg, #F59E0B 0%, #FCD34D 100%)",
+      "cool": "linear-gradient(135deg, #3B82F6 0%, #93C5FD 100%)",
+      "purple": "linear-gradient(135deg, #8B5CF6 0%, #C4B5FD 100%)",
+      "green": "linear-gradient(135deg, #10B981 0%, #6EE7B7 100%)"
+    }
+  }
+}

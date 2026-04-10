@@ -1,0 +1,227 @@
+{
+  "version": "1.0",
+  "description": "SBTI情绪洞察版12种人格标签配置",
+  "personalities": [
+    {
+      "id": "DEAD",
+      "name_zh": "死者",
+      "name_en": "DEAD",
+      "slogan": "精神已入土，肉体在苟活",
+      "dimensions": {
+        "energy": 20,
+        "valence": -80,
+        "social": 20,
+        "control": 30,
+        "meaning": 10
+      },
+      "interpretation": "你现在像是一个电量耗尽的电池，感觉身体在运转，但灵魂已经下班了。这不是你的问题，是你需要休息了。",
+      "emotion_type": "耗竭-麻木",
+      "keywords": ["耗竭", "麻木", "疲惫", "躺平"],
+      "risk_level": "high",
+      "regulation_strategy": "reaction"
+    },
+    {
+      "id": "MALO",
+      "name_zh": "吗喽",
+      "name_en": "MALO",
+      "slogan": "拒绝内卷的树栖灵魂",
+      "dimensions": {
+        "energy": 40,
+        "valence": -40,
+        "social": 40,
+        "control": 20,
+        "meaning": 30
+      },
+      "interpretation": "你不是不想努力，是觉得努力了也不一定有用。吗喽的快乐很简单：躺平、吃香蕉、看云。偶尔也有点想改变，但很快就放弃了。",
+      "emotion_type": "无力-躺平",
+      "keywords": ["无力", "躺平", "佛系", "摆烂"],
+      "risk_level": "medium",
+      "regulation_strategy": "distraction"
+    },
+    {
+      "id": "ATM_ER",
+      "name_zh": "送钱者",
+      "name_en": "ATM-er",
+      "slogan": "人形提款机，总在付出",
+      "dimensions": {
+        "energy": 50,
+        "valence": -30,
+        "social": 70,
+        "control": 40,
+        "meaning": 40
+      },
+      "interpretation": "你总是在付出，无论是金钱还是时间精力。别人找你帮忙，你很难拒绝。你觉得自己被利用了，但又说不出口。",
+      "emotion_type": "委屈-付出",
+      "keywords": ["委屈", "付出", "讨好", "边界不清"],
+      "risk_level": "medium",
+      "regulation_strategy": "situation_modification"
+    },
+    {
+      "id": "SHIT",
+      "name_zh": "狗屎人",
+      "name_en": "SHIT",
+      "slogan": "骂世界一团糟，却默默收拾",
+      "dimensions": {
+        "energy": 60,
+        "valence": -50,
+        "social": 50,
+        "control": 50,
+        "meaning": 40
+      },
+      "interpretation": "你对这个世界有很多不满，觉得很多事情都是一团糟。你会吐槽、会抱怨，但最后还是会把事情做了。你是个有责任心的人，只是心里苦。",
+      "emotion_type": "愤世-无奈",
+      "keywords": ["不满", "吐槽", "无奈", "责任心"],
+      "risk_level": "low",
+      "regulation_strategy": "cognitive_reappraisal"
+    },
+    {
+      "id": "IMSB",
+      "name_zh": "自我攻击者",
+      "name_en": "IMSB",
+      "slogan": "习惯性自我否定",
+      "dimensions": {
+        "energy": 50,
+        "valence": -70,
+        "social": 40,
+        "control": 30,
+        "meaning": 30
+      },
+      "interpretation": "你对自己很苛刻，总觉得不够好。出了问题先怪自己，事情做好了也觉得是运气。你需要的不是更多努力，是对自己好一点。",
+      "emotion_type": "内耗-自责",
+      "keywords": ["内耗", "自责", "自我否定", "完美主义"],
+      "risk_level": "high",
+      "regulation_strategy": "cognitive_reappraisal"
+    },
+    {
+      "id": "ZZZZ",
+      "name_zh": "装死者",
+      "name_en": "ZZZZ",
+      "slogan": "上班装死，社交装死",
+      "dimensions": {
+        "energy": 30,
+        "valence": -30,
+        "social": 20,
+        "control": 40,
+        "meaning": 30
+      },
+      "interpretation": "你习惯性逃避，遇到问题想躲，面对冲突想躲。装死是你的防御机制，但你心里知道，问题不会因为躲避而消失。",
+      "emotion_type": "回避-拖延",
+      "keywords": ["回避", "拖延", "逃避", "拖延症"],
+      "risk_level": "medium",
+      "regulation_strategy": "situation_selection"
+    },
+    {
+      "id": "SOLO",
+      "name_zh": "孤儿",
+      "name_en": "SOLO",
+      "slogan": "低自我价值，'莫挨老子'",
+      "dimensions": {
+        "energy": 40,
+        "valence": -50,
+        "social": 20,
+        "control": 30,
+        "meaning": 20
+      },
+      "interpretation": "你觉得跟别人很难真正连接，好像总是一个人。嘴上说'莫挨老子'，其实心里渴望被理解。你不是不需要人，是不敢需要。",
+      "emotion_type": "孤独-疏离",
+      "keywords": ["孤独", "疏离", "自我价值低", "社交焦虑"],
+      "risk_level": "medium",
+      "regulation_strategy": "situation_modification"
+    },
+    {
+      "id": "MONK",
+      "name_zh": "僧人",
+      "name_en": "MONK",
+      "slogan": "没有世俗欲望",
+      "dimensions": {
+        "energy": 50,
+        "valence": 0,
+        "social": 30,
+        "control": 60,
+        "meaning": 20
+      },
+      "interpretation": "你对很多事情都提不起兴趣，佛系到你都觉得不对劲了。没有强烈欲望，没有明确目标，活得像在走流程。你需要找回一些火花。",
+      "emotion_type": "佛系-无欲",
+      "keywords": ["佛系", "无欲无求", "平淡", "麻木"],
+      "risk_level": "low",
+      "regulation_strategy": "distraction"
+    },
+    {
+      "id": "CTRL",
+      "name_zh": "拿捏者",
+      "name_en": "CTRL",
+      "slogan": "凡事都要掌控",
+      "dimensions": {
+        "energy": 70,
+        "valence": -20,
+        "social": 60,
+        "control": 90,
+        "meaning": 60
+      },
+      "interpretation": "你习惯掌控一切，事情超出预期就焦虑。你很努力，但总是不放心交给别人。学会放手，可能反而是一种能力。",
+      "emotion_type": "焦虑-掌控",
+      "keywords": ["焦虑", "控制欲", "完美主义", "不放心"],
+      "risk_level": "low",
+      "regulation_strategy": "reaction"
+    },
+    {
+      "id": "OH_NO",
+      "name_zh": "哦不人",
+      "name_en": "OH-NO",
+      "slogan": "灾难幻想大师",
+      "dimensions": {
+        "energy": 60,
+        "valence": -60,
+        "social": 40,
+        "control": 30,
+        "meaning": 40
+      },
+      "interpretation": "你总是在想最坏的结果，一件小事能脑补出一场灾难。你的想象力很丰富，只是用错了方向。试试把那些'万一'变成'就算'。",
+      "emotion_type": "灾难化-担忧",
+      "keywords": ["焦虑", "灾难化", "担忧", "胡思乱想"],
+      "risk_level": "medium",
+      "regulation_strategy": "cognitive_reappraisal"
+    },
+    {
+      "id": "JOKER",
+      "name_zh": "小丑",
+      "name_en": "JOKE-R",
+      "slogan": "永远在搞笑，永远在破防",
+      "dimensions": {
+        "energy": 60,
+        "valence": -40,
+        "social": 70,
+        "control": 50,
+        "meaning": 30
+      },
+      "interpretation": "你是大家的快乐源泉，永远在搞笑，永远在活跃气氛。但搞笑的背后，可能是一颗常常破防的心。允许自己不搞笑，也是一种勇气。",
+      "emotion_type": "自嘲-破防",
+      "keywords": ["自嘲", "破防", "逗比", "隐藏情绪"],
+      "risk_level": "medium",
+      "regulation_strategy": "situation_modification"
+    },
+    {
+      "id": "SEXY",
+      "name_zh": "尤物",
+      "name_en": "SEXY",
+      "slogan": "行走的聚光灯",
+      "dimensions": {
+        "energy": 90,
+        "valence": 80,
+        "social": 80,
+        "control": 80,
+        "meaning": 80
+      },
+      "interpretation": "你今天状态在线，能量满满，自信满满。继续保持这个状态，并且把你的光芒分享出去，感染更多人。",
+      "emotion_type": "自信-闪耀",
+      "keywords": ["自信", "闪耀", "能量高", "状态好"],
+      "risk_level": "none",
+      "regulation_strategy": "maintain"
+    }
+  ],
+  "matching_algorithm": {
+    "description": "基于欧几里得距离的人格匹配算法",
+    "formula": "distance = sqrt((energy_diff)^2 + (valence_diff)^2 + (social_diff)^2 + (control_diff)^2 + (meaning_diff)^2)",
+    "selection": "选择距离最小的人格标签"
+  }
+}

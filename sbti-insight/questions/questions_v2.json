@@ -1,0 +1,272 @@
+{
+  "version": "2.0",
+  "description": "SBTI情绪洞察版题库 v2 - 基于PANAS、PERMA、EPOCH理论设计，支持3种提问风格",
+  "theoretical_basis": {
+    "PANAS": "Watson, Clark & Tellegen (1988) - 正负情感量表",
+    "PERMA": "Martin Seligman - 5个幸福维度",
+    "EPOCH": "Kern et al. - 青少年幸福感量表（彭凯平团队中国化）",
+    "ERQ": "James Gross - 情绪调节问卷"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "dimension": "energy",
+      "theoretical_source": "PANAS - Active/Strong + EPOCH - Vitality",
+      "styles": {
+        "sharp": "别装了，你今天电量还剩多少？",
+        "funny": "⚡️ 电量预警！现在是满血、残血还是已挂？",
+        "cute": "🐕 Doggie 小心翼翼地问：今天感觉精力怎么样呀？是元气满满还是有点累了呢～"
+      },
+      "options": [
+        {"label": "满格待机", "score": 100, "text": "元气满满"},
+        {"label": "还能用半天", "score": 60, "text": "凑合用"},
+        {"label": "开省电模式", "score": 30, "text": "有点累"},
+        {"label": "已关机", "score": 0, "text": "完全没电"}
+      ]
+    },
+    {
+      "id": "Q2",
+      "dimension": "energy",
+      "theoretical_source": "PANAS - Fatigue (反向) + EPOCH - Engagement",
+      "styles": {
+        "sharp": "昨晚睡得怎么样？老实交代。",
+        "funny": "😴 昨晚是秒睡王者、翻滚选手，还是熬夜冠军？",
+        "cute": "🐕 Doggie 歪着头问：昨晚睡得好吗？有没有做美梦呀～"
+      },
+      "options": [
+        {"label": "一觉到天亮", "score": 100, "text": "睡得超好"},
+        {"label": "还行吧", "score": 60, "text": "凑合"},
+        {"label": "翻来覆去", "score": 30, "text": "失眠了"},
+        {"label": "根本没睡", "score": 0, "text": "熬夜了"}
+      ]
+    },
+    {
+      "id": "Q3",
+      "dimension": "energy",
+      "theoretical_source": "EPOCH - Engagement + Flow Theory",
+      "styles": {
+        "sharp": "现在让你去跑步500米，你能做到吗？",
+        "funny": "🏃 500米小跑，你是'走起'还是'别闹'？",
+        "cute": "🐕 Doggie 摇着尾巴：要不要一起去散散步呀？走走路也是运动呢～"
+      },
+      "options": [
+        {"label": "走起", "score": 100, "text": "没问题"},
+        {"label": "勉强能行", "score": 60, "text": "需要心理建设"},
+        {"label": "走不动", "score": 30, "text": "身体沉重"},
+        {"label": "别闹了", "score": 0, "text": "完全没力气"}
+      ]
+    },
+    {
+      "id": "Q4",
+      "dimension": "valence",
+      "theoretical_source": "PANAS - Enthusiastic/Excited + PERMA - Positive Emotion",
+      "styles": {
+        "sharp": "今天睁眼的第一感觉，说实话。",
+        "funny": "🌅 醒来的瞬间：是'又是美好的一天'还是'为什么天亮了'？",
+        "cute": "🐕 Doggie 轻声问：今天睁开眼睛的时候，心情怎么样呀？"
+      },
+      "options": [
+        {"label": "新的一天！", "score": 80, "text": "期待"},
+        {"label": "还行吧", "score": 40, "text": "平静"},
+        {"label": "又来了", "score": -20, "text": "无奈"},
+        {"label": "不想醒", "score": -60, "text": "抗拒"}
+      ]
+    },
+    {
+      "id": "Q5",
+      "dimension": "valence",
+      "theoretical_source": "PANAS - Distressed/Upset (反向) + PERMA - Positive Emotion",
+      "styles": {
+        "sharp": "看到窗外的天气，你什么反应？",
+        "funny": "🌤️ 外面天气咋样？'太好了'还是'关我啥事'？",
+        "cute": "🐕 Doggie 望向窗外：今天的天气看起来怎么样呀？心情会受影响吗～"
+      },
+      "options": [
+        {"label": "真好", "score": 80, "text": "阳光灿烂"},
+        {"label": "还行", "score": 40, "text": "该干嘛干嘛"},
+        {"label": "烦", "score": -20, "text": "又得出门"},
+        {"label": "管它呢", "score": -60, "text": "无感"}
+      ]
+    },
+    {
+      "id": "Q6",
+      "dimension": "valence",
+      "theoretical_source": "PANAS - Determined/Inspired + PERMA - Meaning",
+      "styles": {
+        "sharp": "想到今天要做的事，你什么感觉？",
+        "funny": "📋 今日待办：'冲冲冲'还是'拖拖拖'？",
+        "cute": "🐕 Doggie 关心地问：今天有什么想做的事情吗？动力怎么样呀～"
+      },
+      "options": [
+        {"label": "有动力", "score": 80, "text": "想做"},
+        {"label": "还行", "score": 40, "text": "该做的"},
+        {"label": "想拖", "score": -20, "text": "有点烦"},
+        {"label": "不想动", "score": -60, "text": "完全没劲"}
+      ]
+    },
+    {
+      "id": "Q7",
+      "dimension": "social",
+      "theoretical_source": "EPOCH - Connectedness + PERMA - Relationships",
+      "styles": {
+        "sharp": "周末朋友约你出门，你会答应吗？",
+        "funny": "📱 朋友喊你出来玩：'马上到'还是'假装没看见'？",
+        "cute": "🐕 Doggie 好奇地问：如果有朋友约你出去玩，你会开心地答应吗～"
+      },
+      "options": [
+        {"label": "冲", "score": 100, "text": "立刻答应"},
+        {"label": "看情况", "score": 60, "text": "考虑一下"},
+        {"label": "找借口", "score": 30, "text": "不太想去"},
+        {"label": "装死", "score": 0, "text": "假装没看到"}
+      ]
+    },
+    {
+      "id": "Q8",
+      "dimension": "social",
+      "theoretical_source": "PANAS - Interested/Attentive (社交专注度)",
+      "styles": {
+        "sharp": "微信有人找你，你会怎么处理？",
+        "funny": "💬 微信响了：秒回选手、轮回大师、还是勿扰王者？",
+        "cute": "🐕 Doggie 歪着头：如果有人给你发消息，你会很快回复吗～"
+      },
+      "options": [
+        {"label": "秒回", "score": 100, "text": "聊起来"},
+        {"label": "晚点回", "score": 60, "text": "看一眼再说"},
+        {"label": "已读不回", "score": 30, "text": "不想聊"},
+        {"label": "勿扰模式", "score": 0, "text": "不想理人"}
+      ]
+    },
+    {
+      "id": "Q9",
+      "dimension": "social",
+      "theoretical_source": "EPOCH - Connectedness + Social Anxiety Research",
+      "styles": {
+        "sharp": "在一个陌生的社交场合，你的状态是？",
+        "funny": "🎭 陌生人局：社牛附体、佛系随缘、还是想原地消失？",
+        "cute": "🐕 Doggie 温柔地说：如果在一个陌生的场合，你会紧张吗～其实很多人都会呢"
+      },
+      "options": [
+        {"label": "社牛上线", "score": 100, "text": "主动社交"},
+        {"label": "随缘", "score": 60, "text": "有人聊就聊"},
+        {"label": "玩手机", "score": 30, "text": "不太想社交"},
+        {"label": "想回家", "score": 0, "text": "焦虑不安"}
+      ]
+    },
+    {
+      "id": "Q10",
+      "dimension": "control",
+      "theoretical_source": "PANAS - Determined + PERMA - Accomplishment",
+      "styles": {
+        "sharp": "这一周的工作/学习进度怎么样？",
+        "funny": "📊 本周进度条：超前完成、稳步推进、还是已崩？",
+        "cute": "🐕 Doggie 鼓励地说：这周的事情进展怎么样呀？不用太完美，有进步就好～"
+      },
+      "options": [
+        {"label": "超前完成", "score": 100, "text": "稳得一批"},
+        {"label": "按计划", "score": 60, "text": "还行"},
+        {"label": "有点拖", "score": 30, "text": "在赶了"},
+        {"label": "完全失控", "score": 0, "text": "爱咋咋地"}
+      ]
+    },
+    {
+      "id": "Q11",
+      "dimension": "control",
+      "theoretical_source": "PANAS - Strong/Confident + Self-Efficacy Theory",
+      "styles": {
+        "sharp": "遇到突发状况，你第一反应是什么？",
+        "funny": "⚡️ 意外来袭：淡定处理、大脑宕机、还是原地爆炸？",
+        "cute": "🐕 Doggie 安慰道：如果突然遇到意外情况，你会怎么应对呀～深呼吸一下会好很多哦"
+      },
+      "options": [
+        {"label": "能搞定", "score": 100, "text": "自信"},
+        {"label": "想想办法", "score": 60, "text": "有点紧张"},
+        {"label": "有点慌", "score": 30, "text": "不知所措"},
+        {"label": "崩溃", "score": 0, "text": "想逃避"}
+      ]
+    },
+    {
+      "id": "Q12",
+      "dimension": "control",
+      "theoretical_source": "PERMA - Meaning + Future Time Perspective",
+      "styles": {
+        "sharp": "对未来的规划，你心里有数吗？",
+        "funny": "🔮 未来规划：目标清晰、大概知道、还是两眼一抹黑？",
+        "cute": "🐕 Doggie 轻声问：对未来有什么想法吗？不用很具体，有个大概的方向也不错～"
+      },
+      "options": [
+        {"label": "很清晰", "score": 100, "text": "有方向"},
+        {"label": "有个大概", "score": 60, "text": "知道方向"},
+        {"label": "有点迷茫", "score": 30, "text": "不确定"},
+        {"label": "完全没底", "score": 0, "text": "很焦虑"}
+      ]
+    },
+    {
+      "id": "Q13",
+      "dimension": "meaning",
+      "theoretical_source": "PERMA - Meaning + Meaning in Life Questionnaire",
+      "styles": {
+        "sharp": "你现在做的事情，你觉得有意义吗？",
+        "funny": "🎯 当前在做的事：价值满满、混口饭吃、还是完全没意义？",
+        "cute": "🐕 Doggie 认真地问：现在做的事情，会让你觉得有点意义吗～"
+      },
+      "options": [
+        {"label": "很有意义", "score": 100, "text": "有价值"},
+        {"label": "还行吧", "score": 60, "text": "能接受"},
+        {"label": "没啥意义", "score": 30, "text": "有点怀疑"},
+        {"label": "完全没意义", "score": 0, "text": "不知道为了啥"}
+      ]
+    },
+    {
+      "id": "Q14",
+      "dimension": "meaning",
+      "theoretical_source": "Life Satisfaction Scale + PERMA",
+      "styles": {
+        "sharp": "如果能重来，你还会选择现在的生活吗？",
+        "funny": "🔄 人生重开：还选现在、犹豫不决、还是坚决换号？",
+        "cute": "🐕 Doggie 温柔地问：如果能重新选择，你还会选择现在的生活吗～"
+      },
+      "options": [
+        {"label": "会", "score": 100, "text": "挺满意"},
+        {"label": "可能吧", "score": 60, "text": "不太确定"},
+        {"label": "不太想", "score": 30, "text": "有点后悔"},
+        {"label": "绝对不会", "score": 0, "text": "想逃离"}
+      ]
+    },
+    {
+      "id": "Q15",
+      "dimension": "meaning",
+      "theoretical_source": "PANAS - Enthusiastic + Hope Theory",
+      "styles": {
+        "sharp": "想到'明天'，你是什么感觉？",
+        "funny": "🌅 明天这两个字：期待满满、平平无奇、还是有点丧？",
+        "cute": "🐕 Doggie 满怀期待：想到明天，会有一点期待吗～"
+      },
+      "options": [
+        {"label": "期待", "score": 100, "text": "有想做的事"},
+        {"label": "平静", "score": 60, "text": "平常的一天"},
+        {"label": "疲惫", "score": 30, "text": "又要开始"},
+        {"label": "麻木", "score": 0, "text": "无所谓"}
+      ]
+    }
+  ],
+  "scoring": {
+    "energy": ["Q1", "Q2", "Q3"],
+    "valence": ["Q4", "Q5", "Q6"],
+    "social": ["Q7", "Q8", "Q9"],
+    "control": ["Q10", "Q11", "Q12"],
+    "meaning": ["Q13", "Q14", "Q15"]
+  },
+  "style_usage": {
+    "description": "每次测试随机选择一种风格，增加新鲜感",
+    "sharp": "犀利直接版 - 适合快节奏、追求效率的用户",
+    "funny": "幽默玩梗版 - 适合轻松活泼、喜欢调侃的用户",
+    "cute": "可爱温柔版 - Doggie IP风格，适合需要温暖陪伴的用户"
+  },
+  "references": [
+    "Watson, D., Clark, L. A., & Tellegen, A. (1988). Development and validation of brief measures of positive and negative affect: the PANAS scales. Journal of Personality and Social Psychology, 54(6), 1063-1070.",
+    "Seligman, M. E. (2011). Flourish: A visionary new understanding of happiness and well-being. Simon and Schuster.",
+    "Kern, M. L., Benson, L., Steinberg, E. A., & Steinberg, L. (2016). The EPOCH measure of adolescent well-being. Psychological Assessment, 28(5), 586-597.",
+    "Gross, J. J., & John, O. P. (2003). Individual differences in two emotion regulation processes: Implications for affect, relationships, and well-being. Journal of Personality and Social Psychology, 85(2), 348-362.",
+    "彭凯平. (2015). 吾心可鉴：澎湃的福流. 清华大学出版社."
+  ]
+}

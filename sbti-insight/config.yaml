@@ -1,0 +1,49 @@
+# SBTI 情绪洞察版配置文件
+
+skill:
+  name: sbti-insight
+  version: 1.0.0
+  description: 今日精神状态检测器 - 玩梗 + 情绪洞察 + 正向引导
+  author: Doggie AI Assistant
+  created: 2026-04-10
+
+test:
+  total_questions: 15
+  dimensions: 5
+  dimensions_list:
+    - energy      # 能量状态
+    - valence     # 情绪效价
+    - social      # 社交状态
+    - control     # 掌控感
+    - meaning     # 意义感
+  questions_per_dimension: 3
+
+output:
+  result_format: markdown
+  share_platforms:
+    - xiaohongshu
+    - wechat_moments
+    - weibo
+  image_size:
+    width: 1080
+    height: 1920
+
+risk_management:
+  high_risk_personalities:
+    - DEAD    # 死者
+    - IMSB    # 自我攻击者
+  support_resources:
+    - name: 心理援助热线
+      phone: 400-161-9995
+    - name: 北京心理危机研究与干预中心
+      phone: 010-82951332
+    - name: 希望24热线
+      phone: 400-161-9995
+
+integration:
+  doggie_ip: true
+  gemini_api: true
+
+localization:
+  language: zh-CN
+  timezone: Asia/Shanghai

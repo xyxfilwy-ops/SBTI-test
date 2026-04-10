@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBTI 今日精神状态报告</title>
+    <style>
+        /* ========== 设计系统 ========== */
+        :root {
+            /* 基础色系 */
+            --primary-warm: #F97316;
+            --primary-soft: #FB923C;
+            --bg-cream: #FFFBEB;
+            --bg-soft: #FEF3C7;
+            --text-dark: #292524;
+            --text-medium: #57534E;
+            --text-light: #A8A29E;
+            
+            /* 12种人格配色 */
+            --personality-DEAD: #6B7280;
+            --personality-MALO: #9CA3AF;
+            --personality-ATM_ER: #F59E0B;
+            --personality-SHIT: #EF4444;
+            --personality-IMSB: #8B5CF6;
+            --personality-ZZZZ: #6366F1;
+            --personality-SOLO: #3B82F6;
+            --personality-MONK: #10B981;
+            --personality-CTRL: #F97316;
+            --personality-OH_NO: #EC4899;
+            --personality-JOKER: #8B5CF6;
+            --personality-SEXY: #F59E0B;
+            
+            /* 圆角系统 */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            
+            /* 间距系统 */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            
+            /* 阴影系统 */
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
+        }
+        
+        /* ========== 全局样式 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(180deg, var(--bg-cream) 0%, #FFF7ED 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* ========== 主容器 ========== */
+        .report-container {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: var(--space-lg);
+            min-height: 100vh;
+        }
+        
+        /* ========== 头部区域 ========== */
+        .report-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .report-title {
+            font-size: 14px;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .report-date {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        /* ========== 人格卡片 ========== */
+        .personality-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .personality-header {
+            background: linear-gradient(135deg, var(--personality-color) 0%, var(--personality-color-light) 100%);
+            padding: var(--space-xl) var(--space-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .personality-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translate(-30%, -30%); }
+            50% { transform: translate(30%, 30%); }
+        }
+        
+        .personality-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.9);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-md);
+            font-size: 40px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .personality-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: var(--space-xs);
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .personality-name-en {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.9);
+            letter-spacing: 3px;
+            margin-bottom: var(--space-md);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .personality-slogan {
+            font-size: 14px;
+            color: rgba(255,255,255,0.95);
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+            padding: 0 var(--space-md);
+        }
+        
+        .personality-body {
+            padding: var(--space-lg);
+        }
+        
+        .personality-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .personality-tag {
+            background: var(--bg-soft);
+            color: var(--personality-color);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* ========== 情绪雷达 ========== */
+        .radar-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-xl);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .section-title-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--bg-soft);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .radar-container {
+            width: 100%;
+            aspect-ratio: 1;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .radar-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* ========== 维度详情 ========== */
+        .dimensions-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+        
+        .dimension-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        
+        .dimension-label {
+            width: 70px;
+            font-size: 13px;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+        
+        .dimension-bar-container {
+            flex: 1;
+            height: 8px;
+            background: #F3F4F6;
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+        
+        .dimension-bar {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 0.8s ease-out;
+            position: relative;
+        }
+        
+        .dimension-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+            animation: barShimmer 2s ease-in-out infinite;
+        }
+        
+        @keyframes barShimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .dimension-value {
+            width: 40px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-align: right;
+        }
+        
+        /* ========== 情绪解读 ========== */
+        .interpretation-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-xl);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .interpretation-text {
+            font-size: 15px;
+            color: var(--text-medium);
+            line-height: 1.8;
+        }
+        
+        .interpretation-highlight {
+            color: var(--personality-color);
+            font-weight: 600;
+        }
+        
+        /* ========== 正向建议 ========== */
+        .suggestion-section {
+            background: linear-gradient(135deg, var(--bg-soft) 0%, #FEF9C3 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-xl);
+            border: 2px solid rgba(251, 191, 36, 0.3);
+        }
+        
+        .suggestion-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .suggestion-strategy {
+            font-size: 12px;
+            color: #B45309;
+            background: rgba(251, 191, 36, 0.3);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+        }
+        
+        .suggestion-actions {
+            list-style: none;
+        }
+        
+        .suggestion-action {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+        
+        .suggestion-action:last-child {
+            margin-bottom: 0;
+        }
+        
+        .action-icon {
+            width: 28px;
+            height: 28px;
+            background: white;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .action-text {
+            flex: 1;
+            line-height: 1.6;
+        }
+        
+        /* ========== Doggie 金句 ========== */
+        .doggie-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-xl);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            position: relative;
+        }
+        
+        .doggie-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-soft);
+            border-radius: var(--radius-full);
+            margin: 0 auto var(--space-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .doggie-name {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .doggie-quote {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 600;
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        .doggie-quote::before,
+        .doggie-quote::after {
+            content: '"';
+            font-size: 24px;
+            color: var(--personality-color);
+            opacity: 0.5;
+        }
+        
+        /* ========== 底部操作 ========== */
+        .actions-section {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .action-button {
+            flex: 1;
+            padding: var(--space-md);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .action-button-primary {
+            background: var(--personality-color);
+            color: white;
+        }
+        
+        .action-button-secondary {
+            background: white;
+            color: var(--personality-color);
+            border: 2px solid var(--personality-color);
+        }
+        
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* ========== 风险提示 ========== */
+        .risk-warning {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .risk-warning-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #DC2626;
+            margin-bottom: var(--space-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .risk-warning-text {
+            font-size: 13px;
+            color: #7F1D1D;
+            line-height: 1.6;
+        }
+        
+        .risk-warning-hotline {
+            display: inline-block;
+            background: white;
+            color: #DC2626;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            margin-top: var(--space-sm);
+        }
+        
+        /* ========== 底部信息 ========== */
+        .footer {
+            text-align: center;
+            padding: var(--space-lg) 0;
+            color: var(--text-light);
+            font-size: 12px;
+        }
+        
+        .footer-link {
+            color: var(--personality-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <!-- 头部 -->
+        <header class="report-header">
+            <div class="report-title">📊 今日精神状态报告</div>
+            <div class="report-date" id="reportDate"></div>
+        </header>
+        
+        <!-- 人格卡片 -->
+        <div class="personality-card">
+            <div class="personality-header" id="personalityHeader">
+                <div class="personality-icon" id="personalityIcon">🐕</div>
+                <div class="personality-name" id="personalityName">尤物</div>
+                <div class="personality-name-en" id="personalityNameEn">SEXY</div>
+                <div class="personality-slogan" id="personalitySlogan">"行走的聚光灯"</div>
+            </div>
+            <div class="personality-body">
+                <div class="personality-tags" id="personalityTags">
+                    <span class="personality-tag">自信</span>
+                    <span class="personality-tag">闪耀</span>
+                    <span class="personality-tag">能量高</span>
+                </div>
+                
+                <!-- 五维数据 -->
+                <div class="dimensions-list" id="dimensionsList">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 情绪雷达图 -->
+        <div class="radar-section">
+            <div class="section-title">
+                <span class="section-title-icon">🎯</span>
+                情绪雷达
+            </div>
+            <div class="radar-container">
+                <canvas class="radar-canvas" id="radarCanvas"></canvas>
+            </div>
+        </div>
+        
+        <!-- 情绪解读 -->
+        <div class="interpretation-section">
+            <div class="section-title">
+                <span class="section-title-icon">💭</span>
+                情绪解读
+            </div>
+            <p class="interpretation-text" id="interpretationText">
+                你今天的状态<span class="interpretation-highlight">好到发光</span>！🎉
+                能量满满，情绪积极，对生活充满热情。你是朋友圈的小太阳，走哪儿都带风。
+            </p>
+        </div>
+        
+        <!-- 正向建议 -->
+        <div class="suggestion-section">
+            <div class="suggestion-title">
+                <span class="section-title-icon">💡</span>
+                今日行动建议
+                <span class="suggestion-strategy" id="suggestionStrategy">维持策略</span>
+            </div>
+            <ul class="suggestion-actions" id="suggestionActions">
+                <li class="suggestion-action">
+                    <span class="action-icon">✨</span>
+                    <span class="action-text">记录今天让你开心的3件事</span>
+                </li>
+                <li class="suggestion-action">
+                    <span class="action-icon">🌟</span>
+                    <span class="action-text">给一个你感谢的人发消息表达感谢</span>
+                </li>
+                <li class="suggestion-action">
+                    <span class="action-icon">🔥</span>
+                    <span class="action-text">保持你的能量！今天做一件让你更闪耀的事</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Doggie 金句 -->
+        <div class="doggie-section">
+            <div class="doggie-avatar">🐕</div>
+            <div class="doggie-name">Doggie 说</div>
+            <p class="doggie-quote" id="doggieQuote">今天也是闪闪发光的一天。你的能量，会影响身边的人。</p>
+        </div>
+        
+        <!-- 风险提示（高风险人格显示） -->
+        <div class="risk-warning" id="riskWarning" style="display: none;">
+            <div class="risk-warning-title">💡 温馨提示</div>
+            <p class="risk-warning-text">
+                如果这种状态持续较长时间，建议：
+                <br>1. 和信任的朋友聊聊
+                <br>2. 寻求专业心理咨询师的帮助
+                <br>3. 拨打心理援助热线：
+                <span class="risk-warning-hotline">400-161-9995</span>
+            </p>
+        </div>
+        
+        <!-- 操作按钮 -->
+        <div class="actions-section">
+            <button class="action-button action-button-secondary" onclick="retakeTest()">再测一次</button>
+            <button class="action-button action-button-primary" onclick="shareResult()">分享结果</button>
+        </div>
+        
+        <!-- 底部 -->
+        <footer class="footer">
+            <p>基于心理学理论设计，仅供娱乐和自我觉察参考</p>
+            <p>不是临床诊断工具 · <a href="#" class="footer-link">了解更多</a></p>
+        </footer>
+    </div>
+    
+    <script>
+        // ========== 数据注入点 ==========
+        // 这些数据会被测试结果动态替换
+        const reportData = {
+            personality: {
+                id: 'SEXY',
+                name_zh: '尤物',
+                name_en: 'SEXY',
+                slogan: '行走的聚光灯',
+                color: '#F59E0B',
+                color_light: '#FCD34D',
+                icon: '🐕',
+                tags: ['自信', '闪耀', '能量高'],
+                risk_level: 'none'
+            },
+            dimensions: {
+                energy: { value: 87, label: '能量值' },
+                valence: { value: 67, label: '情绪效价' },
+                social: { value: 87, label: '社交状态' },
+                control: { value: 60, label: '掌控感' },
+                meaning: { value: 100, label: '意义感' }
+            },
+            interpretation: '你今天的状态<span class="interpretation-highlight">好到发光</span>！🎉<br>能量满满，情绪积极，对生活充满热情。你是朋友圈的小太阳，走哪儿都带风。',
+            suggestion: {
+                strategy: '维持策略',
+                actions: [
+                    { icon: '✨', text: '记录今天让你开心的3件事' },
+                    { icon: '🌟', text: '给一个你感谢的人发消息表达感谢' },
+                    { icon: '🔥', text: '保持你的能量！今天做一件让你更闪耀的事' }
+                ]
+            },
+            doggie_quote: '今天也是闪闪发光的一天。你的能量，会影响身边的人。'
+        };
+        
+        // ========== 初始化 ==========
+        function init() {
+            // 设置日期
+            const now = new Date();
+            document.getElementById('reportDate').textContent = 
+                `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+            
+            // 应用人格数据
+            applyPersonalityData();
+            
+            // 绘制雷达图
+            drawRadarChart();
+            
+            // 应用维度数据
+            applyDimensionsData();
+            
+            // 应用其他数据
+            applyOtherData();
+        }
+        
+        // ========== 应用人格数据 ==========
+        function applyPersonalityData() {
+            const p = reportData.personality;
+            
+            // 设置 CSS 变量
+            document.documentElement.style.setProperty('--personality-color', p.color);
+            document.documentElement.style.setProperty('--personality-color-light', p.color_light);
+            
+            // 设置人格信息
+            document.getElementById('personalityName').textContent = p.name_zh;
+            document.getElementById('personalityNameEn').textContent = p.name_en;
+            document.getElementById('personalitySlogan').textContent = `"${p.slogan}"`;
+            document.getElementById('personalityIcon').textContent = p.icon;
+            
+            // 设置标签
+            const tagsHtml = p.tags.map(tag => `<span class="personality-tag">${tag}</span>`).join('');
+            document.getElementById('personalityTags').innerHTML = tagsHtml;
+            
+            // 风险提示
+            if (p.risk_level === 'high') {
+                document.getElementById('riskWarning').style.display = 'block';
+            }
+        }
+        
+        // ========== 应用维度数据 ==========
+        function applyDimensionsData() {
+            const d = reportData.dimensions;
+            const container = document.getElementById('dimensionsList');
+            
+            const html = Object.entries(d).map(([key, dim]) => {
+                const color = getColorForValue(dim.value);
+                return `
+                    <div class="dimension-item">
+                        <span class="dimension-label">${dim.label}</span>
+                        <div class="dimension-bar-container">
+                            <div class="dimension-bar" style="width: ${dim.value}%; background: ${color}"></div>
+                        </div>
+                        <span class="dimension-value">${dim.value}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = html;
+        }
+        
+        // ========== 应用其他数据 ==========
+        function applyOtherData() {
+            document.getElementById('interpretationText').innerHTML = reportData.interpretation;
+            document.getElementById('suggestionStrategy').textContent = reportData.suggestion.strategy;
+            document.getElementById('doggieQuote').textContent = reportData.doggie_quote;
+            
+            // 建议
+            const actionsHtml = reportData.suggestion.actions.map(action => `
+                <li class="suggestion-action">
+                    <span class="action-icon">${action.icon}</span>
+                    <span class="action-text">${action.text}</span>
+                </li>
+            `).join('');
+            document.getElementById('suggestionActions').innerHTML = actionsHtml;
+        }
+        
+        // ========== 绘制雷达图 ==========
+        function drawRadarChart() {
+            const canvas = document.getElementById('radarCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 高清屏适配
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const radius = Math.min(centerX, centerY) - 40;
+            
+            const dimensions = Object.values(reportData.dimensions);
+            const angleStep = (Math.PI * 2) / dimensions.length;
+            
+            // 绘制背景网格
+            ctx.strokeStyle = '#E5E7EB';
+            ctx.lineWidth = 1;
+            
+            for (let i = 1; i <= 5; i++) {
+                const r = radius * (i / 5);
+                ctx.beginPath();
+                for (let j = 0; j <= dimensions.length; j++) {
+                    const angle = -Math.PI / 2 + j * angleStep;
+                    const x = centerX + r * Math.cos(angle);
+                    const y = centerY + r * Math.sin(angle);
+                    if (j === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.stroke();
+            }
+            
+            // 绘制轴线
+            dimensions.forEach((dim, i) => {
+                const angle = -Math.PI / 2 + i * angleStep;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = '#E5E7EB';
+                ctx.stroke();
+                
+                // 标签
+                const labelX = centerX + (radius + 25) * Math.cos(angle);
+                const labelY = centerY + (radius + 25) * Math.sin(angle);
+                ctx.fillStyle = '#6B7280';
+                ctx.font = '12px -apple-system, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(dim.label, labelX, labelY);
+            });
+            
+            // 绘制数据区域
+            ctx.beginPath();
+            dimensions.forEach((dim, i) => {
+                const angle = -Math.PI / 2 + i * angleStep;
+                const r = radius * (dim.value / 100);
+                const x = centerX + r * Math.cos(angle);
+                const y = centerY + r * Math.sin(angle);
+                
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.closePath();
+            
+            // 填充渐变
+            const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
+            gradient.addColorStop(0, reportData.personality.color + '40');
+            gradient.addColorStop(1, reportData.personality.color + '80');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            
+            // 边框
+            ctx.strokeStyle = reportData.personality.color;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // 数据点
+            dimensions.forEach((dim, i) => {
+                const angle = -Math.PI / 2 + i * angleStep;
+                const r = radius * (dim.value / 100);
+                const x = centerX + r * Math.cos(angle);
+                const y = centerY + r * Math.sin(angle);
+                
+                ctx.beginPath();
+                ctx.arc(x, y, 5, 0, Math.PI * 2);
+                ctx.fillStyle = 'white';
+                ctx.fill();
+                ctx.strokeStyle = reportData.personality.color;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            });
+        }
+        
+        // ========== 辅助函数 ==========
+        function getColorForValue(value) {
+            if (value >= 70) return '#10B981';
+            if (value >= 40) return '#F59E0B';
+            return '#EF4444';
+        }
+        
+        function retakeTest() {
+            alert('重新测试功能');
+        }
+        
+        function shareResult() {
+            alert('分享功能');
+        }
+        
+        // 启动
+        window.onload = init;
+    </script>
+</body>
+</html>

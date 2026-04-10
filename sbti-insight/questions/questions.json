@@ -1,0 +1,178 @@
+{
+  "version": "1.0",
+  "description": "SBTI情绪洞察版题库 - 15道题目覆盖5个情绪维度",
+  "questions": [
+    {
+      "id": "Q1",
+      "dimension": "energy",
+      "text": "今天你的电量大概剩多少？",
+      "options": [
+        {"label": "满格待机", "score": 100, "text": "100%"},
+        {"label": "还能用半天", "score": 60, "text": "60%"},
+        {"label": "开省电模式", "score": 30, "text": "30%"},
+        {"label": "已关机", "score": 0, "text": "0%"}
+      ]
+    },
+    {
+      "id": "Q2",
+      "dimension": "energy",
+      "text": "昨晚睡得怎么样？",
+      "options": [
+        {"label": "一觉到天亮", "score": 100, "text": "睡得很好"},
+        {"label": "还行吧", "score": 60, "text": "凑合"},
+        {"label": "翻来覆去", "score": 30, "text": "失眠了"},
+        {"label": "根本没睡", "score": 0, "text": "熬夜了"}
+      ]
+    },
+    {
+      "id": "Q3",
+      "dimension": "energy",
+      "text": "现在让你去跑步500米，你的反应？",
+      "options": [
+        {"label": "走起", "score": 100, "text": "没问题"},
+        {"label": "勉强能行", "score": 60, "text": "需要心理建设"},
+        {"label": "走不动", "score": 30, "text": "身体沉重"},
+        {"label": "别闹了", "score": 0, "text": "完全没力气"}
+      ]
+    },
+    {
+      "id": "Q4",
+      "dimension": "valence",
+      "text": "今天睁开眼的第一感觉？",
+      "options": [
+        {"label": "新的一天！", "score": 80, "text": "期待"},
+        {"label": "还行吧", "score": 40, "text": "平静"},
+        {"label": "又来了", "score": -20, "text": "无奈"},
+        {"label": "不想醒", "score": -60, "text": "抗拒"}
+      ]
+    },
+    {
+      "id": "Q5",
+      "dimension": "valence",
+      "text": "看到窗外的天气，你的第一反应？",
+      "options": [
+        {"label": "真好", "score": 80, "text": "阳光灿烂"},
+        {"label": "还行", "score": 40, "text": "该干嘛干嘛"},
+        {"label": "烦", "score": -20, "text": "又得出门"},
+        {"label": "管它呢", "score": -60, "text": "无感"}
+      ]
+    },
+    {
+      "id": "Q6",
+      "dimension": "valence",
+      "text": "想到今天要做的事，你感觉？",
+      "options": [
+        {"label": "有动力", "score": 80, "text": "想做"},
+        {"label": "还行", "score": 40, "text": "该做的"},
+        {"label": "想拖", "score": -20, "text": "有点烦"},
+        {"label": "不想动", "score": -60, "text": "完全没劲"}
+      ]
+    },
+    {
+      "id": "Q7",
+      "dimension": "social",
+      "text": "周末朋友约你出门，你会？",
+      "options": [
+        {"label": "冲", "score": 100, "text": "立刻答应"},
+        {"label": "看情况", "score": 60, "text": "考虑一下"},
+        {"label": "找借口", "score": 30, "text": "不太想去"},
+        {"label": "装死", "score": 0, "text": "假装没看到"}
+      ]
+    },
+    {
+      "id": "Q8",
+      "dimension": "social",
+      "text": "微信有人找你，你会？",
+      "options": [
+        {"label": "秒回", "score": 100, "text": "聊起来"},
+        {"label": "晚点回", "score": 60, "text": "看一眼再说"},
+        {"label": "已读不回", "score": 30, "text": "不想聊"},
+        {"label": "勿扰模式", "score": 0, "text": "不想理人"}
+      ]
+    },
+    {
+      "id": "Q9",
+      "dimension": "social",
+      "text": "在一个陌生社交场合，你的状态？",
+      "options": [
+        {"label": "社牛上线", "score": 100, "text": "主动社交"},
+        {"label": "随缘", "score": 60, "text": "有人聊就聊"},
+        {"label": "玩手机", "score": 30, "text": "不太想社交"},
+        {"label": "想回家", "score": 0, "text": "焦虑不安"}
+      ]
+    },
+    {
+      "id": "Q10",
+      "dimension": "control",
+      "text": "这一周的工作/学习进度？",
+      "options": [
+        {"label": "超前完成", "score": 100, "text": "稳得一批"},
+        {"label": "按计划", "score": 60, "text": "还行"},
+        {"label": "有点拖", "score": 30, "text": "在赶了"},
+        {"label": "完全失控", "score": 0, "text": "爱咋咋地"}
+      ]
+    },
+    {
+      "id": "Q11",
+      "dimension": "control",
+      "text": "遇到突发状况，你的第一反应？",
+      "options": [
+        {"label": "能搞定", "score": 100, "text": "自信"},
+        {"label": "想想办法", "score": 60, "text": "有点紧张"},
+        {"label": "有点慌", "score": 30, "text": "不知所措"},
+        {"label": "崩溃", "score": 0, "text": "想逃避"}
+      ]
+    },
+    {
+      "id": "Q12",
+      "dimension": "control",
+      "text": "对未来的规划，你觉得？",
+      "options": [
+        {"label": "很清晰", "score": 100, "text": "有方向"},
+        {"label": "有个大概", "score": 60, "text": "知道方向"},
+        {"label": "有点迷茫", "score": 30, "text": "不确定"},
+        {"label": "完全没底", "score": 0, "text": "很焦虑"}
+      ]
+    },
+    {
+      "id": "Q13",
+      "dimension": "meaning",
+      "text": "你觉得现在做的事情有意义吗？",
+      "options": [
+        {"label": "很有意义", "score": 100, "text": "有价值"},
+        {"label": "还行吧", "score": 60, "text": "能接受"},
+        {"label": "没啥意义", "score": 30, "text": "有点怀疑"},
+        {"label": "完全没意义", "score": 0, "text": "不知道为了啥"}
+      ]
+    },
+    {
+      "id": "Q14",
+      "dimension": "meaning",
+      "text": "如果能重来，你还会选择现在的生活吗？",
+      "options": [
+        {"label": "会", "score": 100, "text": "挺满意"},
+        {"label": "可能吧", "score": 60, "text": "不太确定"},
+        {"label": "不太想", "score": 30, "text": "有点后悔"},
+        {"label": "绝对不会", "score": 0, "text": "想逃离"}
+      ]
+    },
+    {
+      "id": "Q15",
+      "dimension": "meaning",
+      "text": "想到'明天'，你的感觉是？",
+      "options": [
+        {"label": "期待", "score": 100, "text": "有想做的事"},
+        {"label": "平静", "score": 60, "text": "平常的一天"},
+        {"label": "疲惫", "score": 30, "text": "又要开始"},
+        {"label": "麻木", "score": 0, "text": "无所谓"}
+      ]
+    }
+  ],
+  "scoring": {
+    "energy": ["Q1", "Q2", "Q3"],
+    "valence": ["Q4", "Q5", "Q6"],
+    "social": ["Q7", "Q8", "Q9"],
+    "control": ["Q10", "Q11", "Q12"],
+    "meaning": ["Q13", "Q14", "Q15"]
+  }
+}
